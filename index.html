@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marsa Bay Resort — Ras al-Hilal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0E2A2E;
+    --bg-deeper:#081C1F;
+    --bg-card:#153538;
+    --accent:#C98A3E;
+    --accent-light:#E0AD68;
+    --text-warm:#F2E9D8;
+    --text-muted:#9FB8B5;
+    --rule: rgba(242,233,216,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-warm);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+  :focus-visible{outline:2px solid var(--accent-light); outline-offset:3px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* HEADER */
+  header.site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(8,28,31,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .header-top{
+    max-width:1080px;margin:0 auto;padding:20px 24px 14px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;}
+  .brand span{color:var(--accent-light);font-style:italic;font-weight:400;}
+  .reserve-pill{
+    border:1px solid var(--accent);
+    color:var(--accent-light);
+    padding:8px 20px;
+    border-radius:999px;
+    font-size:0.8rem;
+    letter-spacing:0.03em;
+  }
+  .reserve-pill:hover{background:var(--accent);color:var(--bg-deeper);}
+
+  /* TAB NAV */
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:0 24px 16px;
+    max-width:1080px;
+    margin:0 auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    padding:10px 18px;
+    border-radius:999px;
+    white-space:nowrap;
+    border:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .tab-btn:hover{color:var(--text-warm);}
+  .tab-btn.active{
+    color:var(--bg-deeper);
+    background:var(--accent-light);
+    font-weight:500;
+  }
+
+  /* PANELS */
+  .panel{display:none;}
+  .panel.active{display:block; animation:panelIn .35s ease;}
+  @keyframes panelIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  section{padding:80px 0;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-light);
+    margin-bottom:16px;
+    display:block;
+  }
+  h1.big-title, h2.section-title{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    line-height:1.05;
+  }
+  h1.big-title{font-size:clamp(2.6rem, 7vw, 5rem); max-width:14ch;}
+  h2.section-title{font-size:clamp(1.8rem, 3.5vw, 2.6rem);}
+  .lede{margin-top:22px;max-width:44ch;color:var(--text-muted);font-size:1.1rem;font-weight:300;}
+
+  /* OVERVIEW hero + cards */
+  .overview-hero{
+    background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,138,62,0.14), transparent 60%);
+    padding-top:60px;
+    padding-bottom:70px;
+  }
+  .venue-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    margin-top:60px;
+  }
+  .venue-card{
+    background:var(--bg-card);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:28px 24px;
+    text-align:left;
+    transition:border-color .2s ease, transform .2s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .venue-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .venue-card-glow{
+    position:absolute; inset:0; opacity:0.5;
+  }
+  .glow-1{background:linear-gradient(150deg, rgba(27,74,78,0.5), transparent 70%);}
+  .glow-2{background:linear-gradient(150deg, rgba(201,138,62,0.18), transparent 70%);}
+  .glow-3{background:linear-gradient(150deg, rgba(21,53,56,0.7), transparent 70%);}
+  .venue-card-inner{position:relative;}
+  .venue-card h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;margin-bottom:8px;}
+  .venue-card p{font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;}
+  .venue-card-link{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--accent-light);letter-spacing:0.04em;}
+
+  /* GENERIC FIGURE BLOCK (no stock photos) */
+  .figure-block{
+    aspect-ratio:4/3;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+  }
+  .figure-block::after{
+    position:absolute; inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    color:rgba(242,233,216,0.08);
+    font-size:4rem;
+  }
+  .fig-marsa{background:linear-gradient(155deg, var(--bg-card) 0%, var(--bg-deep) 60%, var(--accent) 160%);}
+  .fig-marsa::after{content:'مرسى';}
+  .fig-nur{background:linear-gradient(155deg, #1B4A4E 0%, var(--bg-deeper) 65%, var(--accent-light) 170%);}
+  .fig-nur::after{content:'نور';}
+  .fig-cove{background:linear-gradient(155deg, #0F3A45 0%, var(--bg-deeper) 55%, #4FA9B8 170%);}
+  .fig-cove::after{content:'الخليج';}
+  .fig-story{background:linear-gradient(155deg, #1B4A4E 0%, var(--bg-deeper) 50%, var(--accent) 180%);}
+  .fig-story::after{content:'رأس الهلال';}
+
+  /* TIMELINE */
+  .timeline{margin-top:44px; border-top:1px solid var(--rule);}
+  .timeline-item{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .timeline-year{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--accent-light);
+    font-size:0.95rem;
+  }
+  .timeline-text h4{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:1.15rem;
+    margin-bottom:6px;
+  }
+  .timeline-text p{color:var(--text-muted); font-size:0.92rem; font-weight:300; max-width:50ch;}
+  .pull-quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.5rem;
+    font-weight:400;
+    color:var(--accent-light);
+    max-width:32ch;
+    line-height:1.4;
+    margin-top:8px;
+  }
+
+  /* two-col layout for venue pages */
+  .venue-grid-2{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+
+  /* MENU LIST reuse */
+  .menu-category{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--accent-light);
+    margin-top:44px;
+    margin-bottom:4px;
+  }
+  .menu-list{border-top:1px solid var(--rule); margin-top:12px;}
+  .menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);}
+  .menu-item-name{font-family:'Fraunces', serif;font-size:1.2rem;font-weight:500;}
+  .menu-item-desc{color:var(--text-muted);font-size:0.9rem;margin-top:5px;max-width:42ch;font-weight:300;}
+  .menu-item-price{font-family:'IBM Plex Mono', monospace;color:var(--accent-light);font-size:0.95rem;white-space:nowrap;}
+
+  /* INFO ROWS */
+  .info-row{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--rule);font-size:0.95rem;}
+  .info-row span:first-child{color:var(--text-muted);}
+
+  /* amenity chips (pool) */
+  .amenity-list{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .amenity-chip{
+    border:1px solid var(--rule);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:0.85rem;
+    color:var(--text-muted);
+  }
+
+  /* RESERVE PANEL */
+  .reserve-card{
+    background:var(--bg-card);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:40px;
+  }
+  .reserve-card h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;margin-bottom:12px;}
+  .reserve-card p{color:var(--text-muted);font-size:0.95rem;margin-bottom:24px;}
+  .btn-primary{
+    background:var(--accent);
+    color:var(--bg-deeper);
+    padding:15px 30px;
+    border-radius:2px;
+    font-weight:500;
+    font-size:0.95rem;
+    display:inline-block;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover{background:var(--accent-light); transform:translateY(-2px);}
+  select.venue-select{
+    width:100%;
+    background:var(--bg-deeper);
+    border:1px solid var(--rule);
+    color:var(--text-warm);
+    padding:14px 16px;
+    border-radius:2px;
+    margin-bottom:20px;
+    font-family:'Work Sans',sans-serif;
+    font-size:0.95rem;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);
+    padding:36px 0 28px;
+    background:var(--bg-deeper);
+  }
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-mark{font-family:'Fraunces',serif;font-size:1.05rem;}
+  .footer-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--text-muted);}
+  .footer-badge{
+    margin-top:20px;padding-top:20px;border-top:1px solid var(--rule);
+    font-size:0.78rem;color:var(--text-muted);text-align:center;
+  }
+  .footer-badge strong{color:var(--accent-light);}
+
+  @media (max-width: 800px){
+    .venue-grid, .venue-grid-2{grid-template-columns:1fr; gap:32px;}
+    section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">Marsa Bay <span>Resort</span></div>
+    <button class="reserve-pill" onclick="showPanel('reserve')">Reserve</button>
+  </div>
+  <nav class="tabs" id="tabNav">
+    <button class="tab-btn active" data-panel="overview">Overview</button>
+    <button class="tab-btn" data-panel="story">Our Story</button>
+    <button class="tab-btn" data-panel="marsa">Marsa</button>
+    <button class="tab-btn" data-panel="nur">Nur</button>
+    <button class="tab-btn" data-panel="cove">The Cove &mdash; Pool</button>
+    <button class="tab-btn" data-panel="reserve">Reservations</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- OVERVIEW -->
+  <section class="panel active" id="overview">
+    <div class="overview-hero">
+      <span class="section-eyebrow">Ras al-Hilal, Libya</span>
+      <h1 class="big-title">One resort, three ways to spend the evening.</h1>
+      <p class="lede">Marsa Bay is carved into the cliffs of Ras al-Hilal, where the Green Mountains meet the sea. Two restaurants and a saltwater pool deck, built around the same open sky and slow evenings that have drawn people to this coastline for generations.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">1962</div>
+          <div class="stat-label">Founded</div>
+        </div>
+        <div>
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Years on the coast</div>
+        </div>
+        <div>
+          <div class="stat-num">3</div>
+          <div class="stat-label">Venues</div>
+        </div>
+      </div>
+    </div>
+    <div class="venue-grid">
+      <button class="venue-card" onclick="showPanel('marsa')">
+        <div class="venue-card-glow glow-1"></div>
+        <div class="venue-card-inner">
+          <h3>Marsa</h3>
+          <p>Charcoal grill, harbor catch, open flame dining facing the water.</p>
+          <span class="venue-card-link">View restaurant &rarr;</span>
+        </div>
+      </button>
+      <button class="venue-card" onclick="showPanel('nur')">
+        <div class="venue-card-glow glow-2"></div>
+        <div class="venue-card-inner">
+          <h3>Nur</h3>
+          <p>Laid-back rooftop brunch — coffee, fresh plates, and morning light over the water.</p>
+          <span class="venue-card-link">View restaurant &rarr;</span>
+        </div>
+      </button>
+      <button class="venue-card" onclick="showPanel('cove')">
+        <div class="venue-card-glow glow-3"></div>
+        <div class="venue-card-inner">
+          <h3>The Cove</h3>
+          <p>Saltwater pool deck, cabanas, and poolside service through the afternoon.</p>
+          <span class="venue-card-link">View pool &rarr;</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="panel" id="story">
+    <div class="venue-grid-2">
+      <div>
+        <span class="section-eyebrow">Since 1962</span>
+        <h2 class="section-title">Built into the cliffs of Ras al-Hilal</h2>
+        <p class="lede">Long before it was a resort, Ras al-Hilal was a fishing anchorage tucked beneath the Jebel Akhdar — the Green Mountains that run along Libya's northeastern coast. Boats sheltered here from the wind; families grilled the day's catch on the rocks. Marsa Bay grew out of that anchorage, one room and one fire at a time.</p>
+        <p class="pull-quote">"We didn't build a resort on the coast. The coast was already here — we just gave it a roof."</p>
+      </div>
+      <div class="figure-block fig-story"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">1962</div>
+        <div class="timeline-text">
+          <h4>The first fire</h4>
+          <p>A single grill stall on the rocks at Ras al-Hilal, serving fishermen and travelers passing along the coastal road between Benghazi and Derna.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1979</div>
+        <div class="timeline-text">
+          <h4>Marsa opens as a restaurant</h4>
+          <p>The stall becomes a proper harborside restaurant. Word spreads along the coast; families begin driving out from Benghazi for the weekend.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2004</div>
+        <div class="timeline-text">
+          <h4>The Cove pool deck is built</h4>
+          <p>A saltwater pool is cut into the terrace above the water, extending the resort from an evening destination into a full day by the sea.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-text">
+          <h4>Nur opens on the rooftop</h4>
+          <p>A second venue opens above Marsa — a laid-back morning terrace for coffee, fresh plates, and watching the sun come up over the cliffs.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Today</div>
+        <div class="timeline-text">
+          <h4>Three venues, one coastline</h4>
+          <p>Marsa Bay is still family-run, still built around the same principle as that first fire in 1962: fresh, unhurried, and facing the sea.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARSA -->
+  <section class="panel" id="marsa">
+    <div class="venue-grid-2">
+      <div class="figure-block fig-marsa"></div>
+      <div>
+        <span class="section-eyebrow">Fine Dining</span>
+        <h2 class="section-title">Marsa &mdash; Harbor Grill</h2>
+        <p class="lede">Three generations of fishermen on this coast, one grill. A refined tasting-driven menu built around the day's catch, served facing the water where the boats still come in.</p>
+        <div class="info-row"><span>Hours</span><span>Daily, 6PM &ndash; 1AM</span></div>
+        <div class="info-row"><span>Setting</span><span>Harborside terrace</span></div>
+        <div class="info-row"><span>Chef's tasting</span><span>5 courses, 120 LYD</span></div>
+      </div>
+    </div>
+
+    <div class="menu-category">Starters</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Amberjack crudo</div><div class="menu-item-desc">Citrus, chili oil, sea fennel</div></div>
+        <div class="menu-item-price">32 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Charred octopus terrine</div><div class="menu-item-desc">Smoked eggplant, pomegranate molasses</div></div>
+        <div class="menu-item-price">36 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Roasted bone marrow</div><div class="menu-item-desc">Herb gremolata, charcoal flatbread</div></div>
+        <div class="menu-item-price">30 LYD</div>
+      </div>
+    </div>
+
+    <div class="menu-category">Mains</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Whole grilled sea bream</div><div class="menu-item-desc">Saffron beurre blanc, shaved fennel, sea salt</div></div>
+        <div class="menu-item-price">68 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Dry-aged lamb rack</div><div class="menu-item-desc">Burnt honey glaze, root vegetables, jus</div></div>
+        <div class="menu-item-price">75 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Squid ink risotto</div><div class="menu-item-desc">Grilled prawns, bottarga, lemon oil</div></div>
+        <div class="menu-item-price">58 LYD</div>
+      </div>
+    </div>
+
+    <div class="menu-category">Dessert</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Deconstructed baklava</div><div class="menu-item-desc">Pistachio cream, orange blossom, filo shard</div></div>
+        <div class="menu-item-price">24 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Olive oil &amp; citrus cake</div><div class="menu-item-desc">Mascarpone, candied peel</div></div>
+        <div class="menu-item-price">20 LYD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUR -->
+  <section class="panel" id="nur">
+    <div class="venue-grid-2">
+      <div class="figure-block fig-nur"></div>
+      <div>
+        <span class="section-eyebrow">Rooftop Brunch</span>
+        <h2 class="section-title">Nur &mdash; Morning Terrace</h2>
+        <p class="lede">A laid-back rooftop spot for slow mornings — coffee, fresh plates, and the sun coming up over the water. No reservations needed, just show up.</p>
+        <div class="info-row"><span>Hours</span><span>Daily, 8AM &ndash; 3PM</span></div>
+        <div class="info-row"><span>Setting</span><span>Rooftop terrace, open air</span></div>
+      </div>
+    </div>
+
+    <div class="menu-category">Morning Plates</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Shakshuka Nur</div><div class="menu-item-desc">Baked eggs, harissa tomato, crusty bread</div></div>
+        <div class="menu-item-price">22 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Labneh &amp; za'atar board</div><div class="menu-item-desc">Olive oil, warm flatbread, seasonal fruit</div></div>
+        <div class="menu-item-price">18 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Ricotta pancakes</div><div class="menu-item-desc">Orange blossom syrup, crushed pistachio</div></div>
+        <div class="menu-item-price">20 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Halloumi &amp; fig toast</div><div class="menu-item-desc">Sourdough, wild honey, walnut</div></div>
+        <div class="menu-item-price">19 LYD</div>
+      </div>
+    </div>
+
+    <div class="menu-category">Light Bites</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Rooftop chicken bowl</div><div class="menu-item-desc">Herbed rice, grilled chicken, pickled turnip</div></div>
+        <div class="menu-item-price">26 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Grilled halloumi salad</div><div class="menu-item-desc">Watermelon, mint, sumac</div></div>
+        <div class="menu-item-price">22 LYD</div>
+      </div>
+    </div>
+
+    <div class="menu-category">Coffee &amp; Fresh Juice</div>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div><div class="menu-item-name">Libyan spiced coffee</div><div class="menu-item-desc">Cardamom, saffron</div></div>
+        <div class="menu-item-price">8 LYD</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-item-name">Fresh citrus juice</div><div class="menu-item-desc">Orange, grapefruit, mint</div></div>
+        <div class="menu-item-price">10 LYD</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE COVE -->
+  <section class="panel" id="cove">
+    <div class="venue-grid-2">
+      <div class="figure-block fig-cove"></div>
+      <div>
+        <span class="section-eyebrow">Pool &amp; Deck</span>
+        <h2 class="section-title">The Cove</h2>
+        <p class="lede">A saltwater pool deck built for slow afternoons, with cabana service and light bites from Marsa's grill.</p>
+        <div class="info-row"><span>Hours</span><span>Daily, 9AM &ndash; 7PM</span></div>
+        <div class="info-row"><span>Access</span><span>Day pass or resort guest</span></div>
+        <div class="amenity-list">
+          <span class="amenity-chip">Saltwater pool</span>
+          <span class="amenity-chip">Private cabanas</span>
+          <span class="amenity-chip">Poolside menu</span>
+          <span class="amenity-chip">Towel service</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section class="panel" id="reserve">
+    <span class="section-eyebrow">Reservations</span>
+    <h2 class="section-title">Book your evening.</h2>
+    <p class="lede" style="margin-bottom:44px;">Choose a venue and we'll confirm by WhatsApp within the hour.</p>
+    <div class="venue-grid-2">
+      <div>
+        <div class="info-row"><span>Address</span><span>Ras al-Hilal Coastal Road</span></div>
+        <div class="info-row"><span>Phone</span><span>+218 91-000-0000</span></div>
+        <div class="info-row"><span>Marsa</span><span>6PM &ndash; 1AM</span></div>
+        <div class="info-row"><span>Nur</span><span>8AM &ndash; 3PM</span></div>
+        <div class="info-row"><span>The Cove</span><span>9AM &ndash; 7PM</span></div>
+      </div>
+      <div class="reserve-card">
+        <h3>Request a table</h3>
+        <p>Tell us which venue, we'll handle the rest.</p>
+        <select class="venue-select">
+          <option>Marsa &mdash; Harbor Grill</option>
+          <option>Nur &mdash; Rooftop Lounge</option>
+          <option>The Cove &mdash; Pool Cabana</option>
+        </select>
+        <a href="#" class="btn-primary" style="width:100%;text-align:center;">Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-mark">Marsa Bay Resort</div>
+      <div class="footer-note">RAS AL-HILAL &middot; LIBYA</div>
+    </div>
+    <div class="footer-badge">
+      This is a <strong>concept design demo</strong> &mdash; a fictional resort built to show what a real site for your business could look like.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPanel(id){
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.panel === id);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => showPanel(btn.dataset.panel));
+  });
+</script>
+
+</body>
+</html>
